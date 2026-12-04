@@ -4,7 +4,6 @@
 
 #import "BUFLNCustomConfigAdapter.h"
 #import "BUFLNInitHelper.h"
-#import <BUAdSDK/BUMPrivacyConfig.h>
 #import <FLNAdSDK/FLNAdSDKManager.h>
 
 @interface BUFLNCustomConfigAdapter ()
@@ -30,7 +29,7 @@
 }
 
 - (NSString *)adapterVersion {
-    return @"1.0.7";
+    return @"1.0.6";
 }
 
 - (NSString *)networkSdkVersion {
@@ -41,17 +40,7 @@
     return self.flnInitMetrics;
 }
 
-- (void)didRequestAdPrivacyConfigUpdate:(NSDictionary *)config {
-    id personal = config[(NSString *)kBUMPrivacyLimitPersonalAds];
-    if ([personal respondsToSelector:@selector(integerValue)]) {
-        // 0 不限制 / 1 限制，与 FLN personalizedEnable 一致。
-        [BUFLNInitHelper savePersonalizedEnable:[personal integerValue]];
-    }
-    id motion = config[(NSString *)kBUMPrivacyMotionInfo];
-    if ([motion respondsToSelector:@selector(integerValue)]) {
-        // GroMore motion_info：0 不允许采集，1 允许。FLN sensorEnable：0 开，1 关。
-        [BUFLNInitHelper saveSensorEnable:[motion integerValue] == 0 ? 1 : 0];
-    }
+- (void)didRequestAdPrivacyConfigUpdate:(NSDictionary *)__unused config {
 }
 
 - (void)didReceiveConfigUpdateRequest:(BUMUserConfig *)__unused config {
