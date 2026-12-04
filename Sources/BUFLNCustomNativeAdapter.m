@@ -17,8 +17,8 @@
 
 @implementation BUFLNCustomNativeAdapter
 
-- (BUMMediatedAdStatus)mediatedAdStatusWithExpressView:(UIView *)__unused view {
-    if (self.expressAdLoader && [self.expressAdLoader isReady]) {
+- (BUMMediatedAdStatus)mediatedAdStatusWithExpressView:(UIView *)view {
+    if ([view isKindOfClass:[FLNNativeExpressAdView class]] && [(FLNNativeExpressAdView *)view isReady]) {
         return BUMMediatedAdStatusNormal;
     }
     return BUMMediatedAdStatusUnknown;
