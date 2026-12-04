@@ -13,6 +13,8 @@ static NSString * const kBUFLNFallbackAppId = @"60021lz5bf";
 
 static BOOL sInitSucceeded = NO;
 static BOOL sInitInFlight = NO;
+static NSInteger sPersonalizedEnable = 0;
+static NSInteger sSensorEnable = 0;
 static NSMutableArray<void (^)(BOOL, NSError *)> *sWaiters;
 
 + (void)saveAppId:(NSString *)appId {
@@ -25,6 +27,14 @@ static NSMutableArray<void (^)(BOOL, NSError *)> *sWaiters;
 + (NSString *)resolvedAppId {
     NSString *saved = [[NSUserDefaults standardUserDefaults] stringForKey:kBUFLNSavedAppIdKey];
     return saved.length > 0 ? saved : kBUFLNFallbackAppId;
+}
+
++ (void)savePersonalizedEnable:(NSInteger)personalizedEnable {
+    sPersonalizedEnable = personalizedEnable;
+}
+
++ (void)saveSensorEnable:(NSInteger)sensorEnable {
+    sSensorEnable = sensorEnable;
 }
 
 + (void)ensureReadyForAdLoad:(void (^)(BOOL, NSError * _Nullable))completion {
@@ -58,6 +68,8 @@ static NSMutableArray<void (^)(BOOL, NSError *)> *sWaiters;
     FLNInitConfig *cfg = [[FLNInitConfig alloc] init];
     cfg.appId = [self resolvedAppId];
     cfg.userId = @"";
+    cfg.personalizedEnable = sPersonalizedEnable;
+    cfg.sensorEnable = sSensorEnable;
 
     [[FLNAdSDKManager sharedInstance] startWithConfig:cfg
                                     completionHandler:^(BOOL success, NSError * _Nullable error) {
